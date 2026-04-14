@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard | Eklavya Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background:#0f172a;
+    color:#fff;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:space-between;
+    padding:20px 50px;
+    background:#020617;
+}
+
+nav h1{color:#facc15;}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+/* DASHBOARD */
+.container{
+    padding:50px;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#020617;
+    padding:30px;
+    border-radius:10px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.card:hover{
+    background:#1e293b;
+    transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h1>Eklavya Library</h1>
+    <div>
+        <a href="#">Home</a>
+        <a href="logout.php">Logout</a>
+    </div>
+</nav>
+
+<div class="container">
+    <h2>Welcome to Dashboard 👋</h2>
+
+    <div class="cards">
+        <div class="card">📚 Total Books</div>
+        <div class="card">👤 Users</div>
+        <div class="card">📅 Issued Books</div>
+        <div class="card">⚙️ Settings</div>
+    </div>
+</div>
+
+</body>
+</html>

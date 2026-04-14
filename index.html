@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eklavya Library</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{transition:0.4s;}
+body.light{background:#f8fafc;color:#111827;}
+body.dark{background:#020617;color:#fff;}
+
+/* NAVBAR */
+.navbar{
+    position:fixed;
+    width:100%;
+    top:0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 60px;
+    backdrop-filter:blur(15px);
+    z-index:1000;
+}
+body.light .navbar{background:#ffffffcc;}
+body.dark .navbar{background:rgba(0,0,0,0.6);}
+
+.logo{font-weight:600;color:#6366f1;}
+
+.nav-links{display:flex;gap:20px;list-style:none;}
+.nav-links a{
+    text-decoration:none;
+    padding:8px 16px;
+    border-radius:20px;
+    transition:0.3s;
+}
+body.light .nav-links a{color:#111;}
+body.dark .nav-links a{color:#fff;}
+
+.nav-links a:hover{background:#6366f1;color:#fff;}
+
+/* BUTTON */
+.btn{
+    padding:10px 22px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#6366f1,#8b5cf6);
+    color:#fff;
+    border:none;
+    cursor:pointer;
+    box-shadow:0 5px 15px rgba(99,102,241,0.4);
+    transition:0.3s;
+}
+.btn:hover{
+    transform:translateY(-3px) scale(1.05);
+    box-shadow:0 10px 25px rgba(99,102,241,0.6);
+}
+
+.toggle-btn{
+    padding:8px 15px;
+    border-radius:20px;
+    border:none;
+    background:#6366f1;
+    color:#fff;
+    cursor:pointer;
+}
+
+/* USER */
+.user-name{
+    font-weight:600;
+    margin:0 10px;
+    animation:fadeIn 0.5s ease;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    padding-top:60px;
+}
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:url('https://images.unsplash.com/photo-1521587760476-6c12a4b040da') center/cover;
+    z-index:-2;
+}
+.hero::after{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    z-index:-1;
+}
+.hero h1{
+    font-size:50px;
+    color:#fff;
+    animation:fadeIn 1s ease;
+}
+.hero p{color:#ddd;}
+
+/* SECTION */
+.section{
+    padding:100px 60px;
+    text-align:center;
+    animation:fadeIn 1s ease;
+}
+.section h2{margin-bottom:20px;color:#6366f1;}
+
+.about-container{
+    display:flex;
+    gap:40px;
+    flex-wrap:wrap;
+    align-items:center;
+}
+
+/* CARDS */
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:25px;
+}
+.card{
+    padding:25px;
+    border-radius:15px;
+    transition:0.4s;
+}
+body.light .card{
+    background:#fff;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+body.dark .card{background:#111827;}
+.card:hover{transform:translateY(-10px) scale(1.05);}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+.img-box img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+}
+.img-box img:hover{transform:scale(1.1);}
+
+/* CONTACT */
+.contact-card{
+    padding:25px;
+    border-radius:15px;
+}
+body.light .contact-card{background:#fff;}
+body.dark .contact-card{background:#111827;}
+
+footer{
+    background:#6366f1;
+    color:#fff;
+    padding:20px;
+    text-align:center;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0;transform:translateY(30px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+@media(max-width:768px){
+    .navbar{padding:15px 20px;}
+    .hero h1{font-size:32px;}
+}
+</style>
+</head>
+
+<body class="light">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <div class="logo">📚 Eklavya</div>
+
+    <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div id="nav-right">
+        <button class="toggle-btn" onclick="toggleMode()">🌗</button>
+        <a href="login.html"><button class="btn">Login</button></a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div>
+        <h1>Welcome to Eklavya Library</h1>
+        <p>Focus • Discipline • Success</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+    <h2>About Us</h2>
+    <div class="about-container">
+        <div>
+            <p>Modern study space with 50+ cabins, AC, WiFi and peaceful environment.</p>
+        </div>
+        <div>
+            <img src="https://images.unsplash.com/photo-1521587760476-6c12a4b040da" style="width:100%;border-radius:15px;">
+        </div>
+    </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="section" id="facilities">
+    <h2>Our Facilities</h2>
+    <div class="features">
+        <div class="card">📚 50+ Cabins</div>
+        <div class="card">❄️ Fully AC</div>
+        <div class="card">📶 WiFi</div>
+        <div class="card">💧 Water</div>
+        <div class="card">🧘 Peaceful</div>
+        <div class="card">💺 Seating</div>
+    </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <div class="img-box"><img src="https://images.unsplash.com/photo-1507842217343-583bb7270b66"></div>
+        <div class="img-box"><img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f"></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+    <h2>Contact Us</h2>
+    <div class="contact-container">
+        <div class="contact-card">
+            <h3>📚 Eklavya Library</h3>
+            <p>📍 Near Sundari Lawn, Balaganj</p>
+            <p>Lucknow, Uttar Pradesh - 226003</p>
+            <p>📞 +91 9876543210</p>
+            <p>📧 eklavyalibrary@gmail.com</p>
+        </div>
+
+        <div class="map-box">
+            <iframe src="https://maps.google.com/maps?q=Lucknow&t=&z=13&output=embed"></iframe>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Eklavya Library</p>
+</footer>
+
+<script>
+// 🌗 THEME
+function toggleMode(){
+    let body=document.body;
+    if(body.classList.contains("light")){
+        body.classList.replace("light","dark");
+        localStorage.setItem("theme","dark");
+    } else {
+        body.classList.replace("dark","light");
+        localStorage.setItem("theme","light");
+    }
+}
+
+// LOAD EVERYTHING
+window.onload=function(){
+
+    // THEME
+    let theme=localStorage.getItem("theme");
+    if(theme==="dark"){
+        document.body.classList.replace("light","dark");
+    }
+
+    // USER
+    let user=localStorage.getItem("user");
+    let name=localStorage.getItem("username");
+
+    if(user==="loggedin" && name){
+        document.getElementById("nav-right").innerHTML=`
+        <button class="toggle-btn" onclick="toggleMode()">🌗</button>
+        <span class="user-name">👤 ${name}</span>
+        <a href="dashboard.html"><button class="btn">Dashboard</button></a>
+        <button class="btn" onclick="logout()">Logout</button>
+    `;
+    }
+}
+
+// LOGOUT
+function logout(){
+    localStorage.removeItem("user");
+    localStorage.removeItem("username");
+    window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
